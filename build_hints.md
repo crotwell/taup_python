@@ -9,6 +9,9 @@ Hints on publish:
 https://packaging.python.org/en/latest/tutorials/packaging-projects/
 
 ```
+# may need to install into uv .venv via:
+uv pip install -e .
+
 # make sure no extra files as anything in dir that is not gitignore will be
 # in distribution
 git status
