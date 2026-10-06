@@ -105,5 +105,22 @@ class Arrival:
             mergedpath = mergedpath + ps.segment
         return mergedpath
 
+    def pierceAtDepth(self, depth) -> list[TimeDist]:
+        """
+        Find all pierce or path points that are at the given depth.
+        Returns an empty list if none found. Note that the given depth
+        must be a discontinuity in the model or an added piercing depth.
+        """
+        if self.pierce is not None and len(self.pierce)>0:
+            return [td for td in self.pierce if td.depth==depth]
+        pierceList = []
+        if self.path is not None and len(self.path)>0:
+            for ps in self.path:
+                for td in ps.segment:
+                    if td.depth == depth:
+                        pierceList.append(td)
+        return pierceList
+
+
     def __str__(self):
         return f"{self.distdeg} {self.sourcedepth} {self.phase} {self.time} {self.rayparam} {self.takeoff} {self.incident} {self.puristdist} {self.puristname}"
