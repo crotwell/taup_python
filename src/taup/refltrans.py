@@ -12,6 +12,8 @@ class RefltransQuery:
         self._anglestep = None
         self._color = None
         self._depth = None
+        self._displacement = None
+        self._displacementphase = None
         self._down = None
         self._energyflux = None
         self._fsrf = None
@@ -21,7 +23,6 @@ class RefltransQuery:
         self._mapwidth = None
         self._mapwidthunit = None
         self._model = None
-        self._phase = None
         self._pwave = None
         self._receiverdepth = []
         self._rpstep = None
@@ -182,6 +183,48 @@ class RefltransQuery:
         :param val: value to set depth to
         """
         self._depth = val
+        return self
+
+    def get_displacement(self):
+        """
+        returns current value of displacement as a Boolean
+        """
+        return self._displacement
+
+    def displacement(self, val=True):
+        """
+        Sets the displacement parameter, of type Boolean
+
+        Without arguments sets the value to True.
+
+        all displacement amplitude coefficients, like Tpp
+
+        Known as ``--displacement`` in command line.
+
+        :param val: value to set displacement to
+        """
+        self._displacement = val
+        return self
+
+    def get_displacementphase(self):
+        """
+        returns current value of displacementphase as a Boolean
+        """
+        return self._displacementphase
+
+    def displacementphase(self, val=True):
+        """
+        Sets the displacementphase parameter, of type Boolean
+
+        Without arguments sets the value to True.
+
+        all displacement phase coefficients, like TppPhase
+
+        Known as ``--displacementphase`` in command line.
+
+        :param val: value to set displacementphase to
+        """
+        self._displacementphase = val
         return self
 
     def get_down(self):
@@ -384,27 +427,6 @@ class RefltransQuery:
         :param val: value to set model to
         """
         self._model = val
-        return self
-
-    def get_phase(self):
-        """
-        returns current value of phase as a Boolean
-        """
-        return self._phase
-
-    def phase(self, val=True):
-        """
-        Sets the phase parameter, of type Boolean
-
-        Without arguments sets the value to True.
-
-        all displacement phase coefficients, like TppPhase
-
-        Known as ``--phase`` in command line.
-
-        :param val: value to set phase to
-        """
-        self._phase = val
         return self
 
     def get_pwave(self):
@@ -880,6 +902,10 @@ class RefltransQuery:
             params["color"] = self._color
         if self._depth is not None:
             params["depth"] = self._depth
+        if self._displacement is not None:
+            params["displacement"] = self._displacement
+        if self._displacementphase is not None:
+            params["displacementphase"] = self._displacementphase
         if self._down is not None:
             params["down"] = self._down
         if self._energyflux is not None:
@@ -898,8 +924,6 @@ class RefltransQuery:
             params["mapwidthunit"] = self._mapwidthunit
         if self._model is not None:
             params["model"] = self._model
-        if self._phase is not None:
-            params["phase"] = self._phase
         if self._pwave is not None:
             params["pwave"] = self._pwave
         if len(self._receiverdepth) > 0:
