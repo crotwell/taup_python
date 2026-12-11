@@ -10,6 +10,7 @@ class RefltransQuery:
         self._abs = None
         self._angles = None
         self._anglestep = None
+        self._color = None
         self._depth = None
         self._down = None
         self._energyflux = None
@@ -142,6 +143,26 @@ class RefltransQuery:
         :param val: value to set anglestep to
         """
         self._anglestep = val
+        return self
+
+    def get_color(self):
+        """
+        returns current value of color as a edu.sc.seis.TauP.cmdline.args.ColorType
+        """
+        return self._color
+
+    def color(self, val):
+        """
+        Sets the color parameter, a choice of one of:
+        auto, wavetype, phase, none
+
+        style of coloring for paths and wavefronts, one of: auto, wavetype, phase, none
+
+        Known as ``--color`` in command line.
+
+        :param val: value to set color to
+        """
+        self._color = val
         return self
 
     def get_depth(self):
@@ -855,6 +876,8 @@ class RefltransQuery:
             params["angles"] = self._angles
         if self._anglestep is not None:
             params["anglestep"] = self._anglestep
+        if self._color is not None:
+            params["color"] = self._color
         if self._depth is not None:
             params["depth"] = self._depth
         if self._down is not None:

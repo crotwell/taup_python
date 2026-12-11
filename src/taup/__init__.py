@@ -6,6 +6,7 @@ __build_version__ = "3.2.2a"
 from .taupversion import TAUP_VERSION
 from .http_server import TauPServer
 from .curve import CurveQuery
+from .config import ConfigQuery
 from .beachball import BeachballQuery
 from .distaz import DistazQuery
 from .discon import DisconQuery
@@ -72,6 +73,7 @@ __all__ = [
     "TAUP_VERSION",
     "TauPServer",
     "CurveQuery",
+    "ConfigQuery",
     "BeachballQuery",
     "DistazQuery",
     "DisconQuery",

@@ -314,7 +314,7 @@ class CurveQuery:
         params.p( [ value ] )
         are equivalent.
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``-p`` in command line.
         Also known as ``--phase`` in command line.
@@ -330,7 +330,7 @@ class CurveQuery:
         """
         Append a value to the phase parameter,  of type String
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``-p`` in command line.
         Also known as ``--phase`` in command line.
@@ -355,7 +355,7 @@ class CurveQuery:
         params.phase( [ value ] )
         are equivalent.
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``--phase`` in command line.
 
@@ -370,7 +370,7 @@ class CurveQuery:
         """
         Append a value to the phase parameter,  of type String
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``--phase`` in command line.
 
@@ -394,7 +394,7 @@ class CurveQuery:
         params.ph( [ value ] )
         are equivalent.
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``--ph`` in command line.
         Also known as ``--phase`` in command line.
@@ -410,7 +410,7 @@ class CurveQuery:
         """
         Append a value to the phase parameter,  of type String
 
-        seismic phase names
+        seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
 
         Known as ``--ph`` in command line.
         Also known as ``--phase`` in command line.
